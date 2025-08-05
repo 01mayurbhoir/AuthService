@@ -1,0 +1,65 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.3'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// Core Spring Boot
+	implementation 'org.springframework.boot:spring-boot-starter'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+	// Spring Cloud
+//	implementation 'org.springframework.cloud:spring-cloud-starter-bootstrap:'
+
+	// Kafka
+	implementation 'org.springframework.kafka:spring-kafka:3.2.2'
+
+	// MySQL Connector
+	implementation 'mysql:mysql-connector-java:8.0.33'
+
+	// ModelMapper (latest)
+	implementation 'org.modelmapper:modelmapper:3.2.0'
+
+	// JWT (JJWT latest)
+	implementation 'io.jsonwebtoken:jjwt-api:0.12.5'
+	implementation 'io.jsonwebtoken:jjwt-impl:0.12.5'
+	implementation 'io.jsonwebtoken:jjwt-jackson:0.12.5'
+
+	// Lombok (latest stable)
+	def lombokVersion = "1.18.30"
+	compileOnly "org.projectlombok:lombok:$lombokVersion"
+	annotationProcessor "org.projectlombok:lombok:$lombokVersion"
+	testCompileOnly "org.projectlombok:lombok:$lombokVersion"
+	testAnnotationProcessor "org.projectlombok:lombok:$lombokVersion"
+
+	// Guava (latest stable)
+	implementation 'com.google.guava:guava:33.1.0-jre'
+
+	// Springdoc OpenAPI Swagger UI (for Spring Boot 3.x+)
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
+
+	// Test dependencies
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
